@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>쉬는 시간 5초 컷! 취업 JOB판기</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <style>
     :root {
       --bg: #f4f6fb;
@@ -150,6 +152,27 @@
       border-radius: 999px;
       flex-shrink: 0;
     }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.04);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .btn-home:active { transform: scale(0.98); }
+    .btn-home:hover { border-color: var(--primary); color: var(--primary); }
 
     .hidden { display: none !important; }
 
@@ -426,8 +449,8 @@
     <div class="header">
       <div class="badge">솔데스크 쉬는 시간 5초 컷</div>
       <div style="text-align: center; margin-bottom: 14px;">
-  <img src="favicon.png" alt="JOB판기" style="width: 180px; height: auto; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.12));">
-</div>
+        <img src="favicon.png" alt="JOB판기" style="width: 180px; height: auto; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.12));">
+      </div>
       <h1>머리 식히기 JOB판기</h1>
       <p>오늘의 운세부터 취업부가 쏘는 커피까지, 한 번에!</p>
     </div>
@@ -555,7 +578,7 @@
     <div id="view-event" class="card hidden">
       <div class="top-bar">
         <button class="back-btn" onclick="openView('home')">← 메뉴로</button>
-        <span style="font-size:12px;color:#6b7280;">월 10명 한정</span>
+        <span style="font-size:12px;color:#6b7280;">월 30명 한정</span>
       </div>
       <h2 class="section-title">☕ 이달의 커피 뽑기</h2>
       <p class="section-sub">이름과 휴대폰 뒷자리 4자리로 하루 1번 도전할 수 있습니다.</p>
@@ -568,9 +591,12 @@
 
       <div id="event-result" class="result-box hidden"></div>
       <div class="small-note">
-        ※ 중복 당첨 방지 및 월 10명 선착순 마감 기준이 실시간 적용됩니다.
+        ※ 중복 당첨 방지 및 월 30명 선착순 마감 기준이 실시간 적용됩니다.
       </div>
     </div>
+
+    <!-- 통합 메인 복귀 버튼 -->
+    <a href="./" class="btn-home">🏠 메인 JOB판기 (전체 메뉴)</a>
 
     <div class="footer">솔데스크 취업지원부 · 쉬는 시간 5초 컷! 취업 JOB판기</div>
   </div>
