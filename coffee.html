@@ -88,8 +88,8 @@ svg{display:block;overflow:visible;pointer-events:none}
 }
 .event-banner:hover{filter:brightness(1.03)}
 .event-banner:active{box-shadow:none;transform:translate(3px,4px)}
-.event-banner strong{font-size:15.5px;font-weight:900;display:block}
-.event-banner span{font-size:12px;color:#fff4da;font-weight:600}
+.event-banner strong{font-size:16.5px;font-weight:900;display:block;margin-bottom:4px}
+.event-banner span{font-size:14px;color:#ffffff;font-weight:850;line-height:1.4;display:block;text-shadow:0 1px 2px rgba(40,40,61,.25)}
 .event-pill{
   background:var(--yellow);color:var(--ink);border:2px solid var(--ink);
   font-size:12.5px;font-weight:900;padding:7px 13px;border-radius:999px;
@@ -423,6 +423,7 @@ input:focus,select:focus{background:#fffdf4;box-shadow:0 0 0 3px #cbe7ff}
 
     <div class="input-group">
       <input type="text" id="ev-name" placeholder="이름 (예: 홍길동)" maxlength="10" />
+      <input type="text" id="ev-room" inputmode="numeric" placeholder="강의장 호수 (예: 201, 507)" maxlength="6" />
       <input type="tel" id="ev-phone" placeholder="휴대폰 뒷자리 4자리 (예: 1234)" maxlength="4" />
       <button class="primary-btn" onclick="submitDemoEvent()">오늘의 커피 당첨 확인하기</button>
     </div>
@@ -995,16 +996,18 @@ input:focus,select:focus{background:#fffdf4;box-shadow:0 0 0 3px #cbe7ff}
     // ---------- 4. 이벤트 응모 (Google Apps Script 연동) ----------
     async function submitDemoEvent() {
       const name = document.getElementById("ev-name").value.trim();
+      const roomRaw = document.getElementById("ev-room").value.trim().replace(/호$/g, "");
       const phone = document.getElementById("ev-phone").value.trim();
       const resBox = document.getElementById("event-result");
 
-      if (!name || !/^\d{4}$/.test(phone)) {
+      if (!name || !roomRaw || !/^\d{4}$/.test(phone)) {
         resBox.className = "result-box";
         resBox.classList.remove("hidden");
-        resBox.innerHTML = "이름과 휴대폰 뒷자리 <strong>숫자 4자리</strong>를 정확히 입력해주세요.";
+        resBox.innerHTML = "이름, <strong>강의장 호수(예: 201, 507)</strong>, 휴대폰 뒷자리 <strong>숫자 4자리</strong>를 모두 입력해주세요.";
         return;
       }
 
+      const roomLabel = `${roomRaw}호`;
       resBox.className = "result-box";
       resBox.classList.remove("hidden");
       resBox.innerHTML = "확인 중입니다...";
@@ -1012,7 +1015,7 @@ input:focus,select:focus{background:#fffdf4;box-shadow:0 0 0 3px #cbe7ff}
       try {
         const res = await fetch(API_URL, {
           method: "POST",
-          body: JSON.stringify({ action: "submitEvent", name, phone })
+          body: JSON.stringify({ action: "submitEvent", name: `${name} (${roomLabel})`, room: roomLabel, phone })
         });
         const json = await res.json();
 
