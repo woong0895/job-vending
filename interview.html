@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JOB판기 | 오늘의 실전 면접 한마디</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: #f4f6fa;
+      color: #1a1f2c;
+    }
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .header img {
+      width: 110px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.12));
+      margin-bottom: 8px;
+    }
+    .wordmark { display: inline-block; margin-bottom: 12px; padding: 6px 14px; border-radius: 999px; background: #e8edfa; color: #243e75; font-weight: 800; font-size: 15px; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #759ded; outline-offset: 3px; }
+    .source-note { font-size: 13px; color: #626d81; margin: 0 0 10px; }
+    .references { margin-top: 12px; padding: 12px; font-size: 13px; color: #5b6475; line-height: 1.65; }
+    .references summary { cursor: pointer; font-weight: 700; }
+    .references a { color: #2859a6; }
+    .header h1 {
+      font-size: 22px;
+      margin: 0 0 6px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .header p {
+      margin: 0;
+      font-size: 13px;
+      color: #5b6475;
+    }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(20, 30, 60, 0.06);
+      margin-bottom: 14px;
+    }
+    .section-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #6b7280;
+      margin-bottom: 10px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .iv-tab {
+      border: 1px solid #dde2ec;
+      background: #f8f9fc;
+      color: #374151;
+      border-radius: 10px;
+      padding: 10px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .iv-tab.active {
+      background: #1e293b;
+      color: #fff;
+      border-color: #1e293b;
+      box-shadow: 0 3px 8px rgba(30, 41, 59, 0.25);
+    }
+    .result-badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .question-text {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.45;
+      color: #111827;
+      margin: 0 0 14px;
+      word-break: keep-all;
+    }
+    .info-block {
+      background: #f8fafc;
+      border: 1px solid #edf0f5;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 16px;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    .info-block.tip {
+      background: #fff5f5;
+      border-color: #ffe0e0;
+    }
+    .info-title {
+      font-weight: 800;
+      margin-bottom: 4px;
+      font-size: 14px;
+      color: #334155;
+    }
+    .info-block.tip .info-title {
+      color: #c92a2a;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn-primary {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 12px;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      background: #fff;
+      color: #374151;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 13px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .empty-msg {
+      text-align: center;
+      color: #6b7280;
+      font-size: 14px;
+      padding: 20px 8px;
+      line-height: 1.6;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: #8b95a5;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <img src="favicon.png" alt="JOB판기" onerror="this.style.display='none'" />
+      <h1>🎯 오늘의 실전 면접 한마디</h1>
+      <p>직무를 고르고 질문·답변 구조·주의점을 한 번에 확인하세요.</p>
+    </div>
+
+    <div class="card">
+      <div class="section-label">지원 직무 선택</div>
+      <div class="tabs" id="interview-tabs">
+        <button class="iv-tab active" aria-pressed="true" data-role="공통·인성">공통·인성</button>
+        <button class="iv-tab" data-role="AI 개발">AI 개발</button>
+        <button class="iv-tab" data-role="시스템">시스템</button>
+        <button class="iv-tab" data-role="네트워크">네트워크</button>
+        <button class="iv-tab" data-role="클라우드">클라우드</button>
+        <button class="iv-tab" data-role="NPU">NPU</button>
+        <button class="iv-tab" data-role="카티아">카티아</button>
+        <button class="iv-tab" data-role="기술영업">기술영업</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="result-area" aria-live="polite">
+        <div class="empty-msg">
+          위에서 직무를 선택하거나<br />아래 <b>다른 질문 뽑기</b> 버튼을 눌러 시작하세요.
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" id="draw-btn">🎲 다른 질문 뽑기</button>
+        <a class="btn-secondary" href="./">메인 JOB판기</a>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      SOLDESK 취업지원부 · 8개 직무 · 400문항<br />실제 후기 기반·제공 문항·추가 예상 질문을 구분했습니다.
+    </div>
+  </div>
+
+  <details class="references wrap"><summary>문항 안내 · 참고 자료</summary><p>기존 제공 문항 224개를 검토·보완하고 예상 질문 176개를 추가했습니다. 각 직무 50개씩이며 새로 만든 질문은 기업 기출로 표시하지 않습니다. 출제 의도는 학습용 해석이며 특정 답변이 합격을 보장하지 않습니다.</p><p>본인이 수행한 범위로 답하고, 경험이 없다면 학습·실습 범위를 구분하세요. 질문은 직무별로 한 바퀴를 돌 때까지 중복 없이 뽑힙니다.</p><ul><li><a href="https://developer.hashicorp.com/terraform/language/backend/s3" target="_blank" rel="noopener">Terraform S3 state·locking</a></li><li><a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/engine-compatibility.html" target="_blank" rel="noopener">TensorRT 엔진 호환성</a></li><li><a href="https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html" target="_blank" rel="noopener">MQTT 5.0 전달 품질</a></li><li><a href="https://docs.espressif.com/projects/esp-idf/en/v5.0/esp32/api-reference/system/freertos.html" target="_blank" rel="noopener">ESP-IDF 태스크·지연</a></li><li><a href="https://github.com/ros2/design/blob/gh-pages/articles/qos.md" target="_blank" rel="noopener">ROS 2 QoS 설계</a></li><li><a href="https://www.3ds.com/products/catia/blog/catia-jewel-talk-7-quantum-leap-product-manufacturing-information-catia-generative-tolerancing" target="_blank" rel="noopener">CATIA 공차·모델 정의</a></li></ul></details>
+  <script src="interview-data.js"></script>
+  <script>
+    const interviewData = window.interviewData || {};
+    let currentRole = "공통·인성";
+    const bags = {};
+    const lastByRole = {};
+    const escapeText = value => String(value ?? "").replace(/[&<>"']/g, c => c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : c.charCodeAt(0) === 34 ? "&quot;" : "&#39;");
+
+    function renderRandom(role) {
+      const list = interviewData[role] || [];
+      if (!list.length) {
+        document.getElementById("result-area").innerHTML = `<div class="empty-msg">질문 데이터를 불러오지 못했습니다.<br />interview-data.js 파일 위치를 확인해 주세요.</div>`;
+        return;
+      }
+
+      if (!bags[role] || !bags[role].length) {
+        bags[role] = Array.from({length: list.length}, (_, i) => i);
+        for (let j = bags[role].length - 1; j > 0; j--) {
+          const k = Math.floor(Math.random() * (j + 1));
+          [bags[role][j], bags[role][k]] = [bags[role][k], bags[role][j]];
+        }
+        if (list.length > 1 && bags[role][bags[role].length - 1] === lastByRole[role]) {
+          [bags[role][0], bags[role][bags[role].length - 1]] = [bags[role][bags[role].length - 1], bags[role][0]];
+        }
+      }
+      const idx = bags[role].pop();
+      lastByRole[role] = idx;
+      const item = list[idx];
+
+      document.getElementById("result-area").innerHTML = `
+        <div class="result-badge">${escapeText(role)} · ${list.length - bags[role].length} / ${list.length}</div>
+        <div class="source-note">${escapeText(item.s || "제공 문항")}</div>
+        <h2 class="question-text">Q. ${escapeText(item.q)}</h2>
+        <div class="info-block">
+          <div class="info-title">👀 면접관 속마음 (의도·추정)</div>
+          <div>${escapeText(item.i)}</div>
+        </div>
+        <div class="info-block">
+          <div class="info-title">🔑 답변 구조 / 핵심 키워드</div>
+          <div>${escapeText(item.k)}</div>
+        </div>
+        <div class="info-block tip">
+          <div class="info-title">🎯 실전 주의점 · 꼬리질문</div>
+          <div>${escapeText(item.t)}</div>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll(".iv-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".iv-tab").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed","false"); });
+        btn.classList.add("active");
+        currentRole = btn.dataset.role;
+        btn.setAttribute("aria-pressed", "true");
+        renderRandom(currentRole);
+      });
+    });
+
+    document.getElementById("draw-btn").addEventListener("click", () => {
+      renderRandom(currentRole);
+    });
+
+    renderRandom(currentRole);
+  </script>
+</body>
+</html>
