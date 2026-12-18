@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff6df">
+<title>JOB판기 | 솔데스크 취업지원부</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='1' width='28' height='30' rx='5' fill='%23ff5346' stroke='%2326293d' stroke-width='2'/%3E%3Crect x='6' y='5' width='20' height='15' rx='2' fill='%23fff5cb'/%3E%3Cpath d='M11 10v3m10-3v3M9 25h14' stroke='%2326293d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#28283d;--ivory:#fff8e7;--yellow:#ffda50;--red:#ff5347;--blue:#427ff5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background-color:#fff6df;background-image:radial-gradient(#eddfbd 1.15px,transparent 1.3px);background-position:center;background-size:23px 23px;color:var(--ink);font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none;touch-action:manipulation}
+button{border:0;padding:0;background:none}
+a:focus-visible,button:focus-visible{outline:4px solid #1447c4;outline-offset:3px}
+svg{display:block;overflow:visible;pointer-events:none}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.page{min-height:100svh;overflow:hidden;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;padding:clamp(16px,3vh,32px) clamp(18px,4.3vw,80px) 0;font-size:17px;font-weight:900;letter-spacing:-.055em}
+.brand,.tools,.help,.sound,.again{display:flex;align-items:center;justify-content:center;gap:9px}
+.brand svg{width:35px}
+.tools{gap:12px}
+.help,.sound,.again{height:42px;border-radius:30px;border:2.4px solid var(--ink);background:#fffef6;box-shadow:0 3px var(--ink);font-size:15px;font-weight:800;letter-spacing:-.045em}
+.help{padding:0 16px 0 12px;gap:6px}
+.sound{width:42px}
+.tools svg{width:21px}
+.tools button:hover{background:var(--yellow)}
+.tools button:active,.again:active{box-shadow:none;transform:translateY(3px)}
+.sound[aria-pressed=true] .off,.sound[aria-pressed=false] .on{display:none}
+main{flex:1;display:flex;flex-flow:column;justify-content:center;align-items:center;padding:18px 0 26px}
+.stage{width:min(600px,94vw,max(428px,calc((100svh - 155px)*.809)));container-type:inline-size;position:relative;isolation:isolate}
+.machine{position:relative;width:100%;aspect-ratio:560/692;user-select:none}
+.machine>svg,.artwork{width:100%}
+.decor{position:absolute;width:180%;left:-40%;top:0;z-index:-1}
+.slot,.screen,.key,.reset,.chute{position:absolute;display:flex;align-items:center;justify-content:center}
+.slot{width:28.5%;height:23.45%;left:8.9%;top:25.15%;flex-direction:column;border-radius:2cqw}
+.slot:nth-of-type(even){left:37.7%}
+.slot.row2{top:48.3%}
+.row2 .product{height:70%;margin-top:1%}
+.row2 .tag{translate:0 .18cqw}
+.product{width:90%;height:71%;transition:transform .23s cubic-bezier(.18,.85,.49,1.7);transform-origin:50% 95%}
+.tag{height:22%;width:92%;display:flex;align-items:center;justify-content:center;gap:1.1cqw;background:#fffef8;border:.45cqw solid var(--ink);border-radius:6cqw;box-shadow:0 .56cqw var(--ink),inset 0 -.55cqw #ece5d7;font-weight:900;letter-spacing:-.055em;font-size:clamp(11px,3.05cqw,19px);line-height:1;white-space:nowrap}
+.code{font:900 2.45cqw/1 Arial,sans-serif;letter-spacing:0;color:#fff;background:var(--ink);padding:.52cqw .88cqw;border-radius:1cqw}
+.chosen .tag{background:var(--yellow);box-shadow:0 .56cqw var(--ink),inset 0 -.6cqw #ffb629}
+.slot:active .tag,.key:active,.reset:active{translate:0 .55cqw;box-shadow:none}
+@media(hover:hover){.slot:hover .product{transform:translateY(-1.3cqw) rotate(-5deg) scale(1.06)}.slot:hover .tag,.key:hover,.reset:hover{background:#ffea8a}.chute:hover{color:var(--yellow)}}
+.screen{left:73.88%;width:15.35%;top:25.75%;height:9.1%;color:#89ffcd;font:900 7.8cqw/1 'Courier New',monospace;letter-spacing:.04em;text-indent:.04em;text-shadow:0 0 1.35cqw #3ce3a782}
+.key,.reset{border:.45cqw solid var(--ink);border-radius:1.6cqw;left:73.5%;width:7.38%;height:5.56%;top:37.3%;box-shadow:0 .67cqw var(--ink),inset 0 -.64cqw #ccd0d7;background:#fffef8;font:900 3.48cqw/1 Arial,sans-serif;color:var(--ink)}
+.key.right{left:82.18%}.key.low{top:44.45%}
+.key[aria-pressed=true]{background:var(--yellow);box-shadow:0 .67cqw var(--ink),inset 0 -.64cqw #f3ac1e}
+.reset{top:63%;width:10%;height:7.2%;left:76.5%;border-radius:50%;background:#ff6757;box-shadow:0 .67cqw var(--ink),inset 0 -.75cqw #dd3d3b,inset 0 .65cqw #ffa48c}
+.reset svg{width:54%}
+.chute{top:77.65%;left:8%;width:59%;height:11.8%;color:#fffbeb;font-size:3.65cqw;letter-spacing:-.045em;font-weight:900;gap:1.8cqw;transition:color .15s;border-radius:3cqw;padding:0 2cqw}
+.chute svg{width:4.1cqw;color:var(--yellow);transition:transform .2s;flex-shrink:0}
+.chute:hover svg{transform:translateX(.7cqw)}
+.chute:active{transform:translateY(.5cqw)}
+.hint{font-size:clamp(13.5px,1.95vh,16.5px);font-weight:750;margin:clamp(10px,1.8vh,26px) 16px 0;display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:-.045em;text-align:center}
+.hint svg{width:23px;flex-shrink:0}
+dialog{border:3px solid var(--ink);border-radius:24px;padding:26px;width:min(400px,92vw);background:#fffbec;color:var(--ink);box-shadow:5px 7px var(--ink);letter-spacing:-.04em}
+dialog::backdrop{background:#25243b66;backdrop-filter:blur(3px)}
+dialog h2{margin:0;font-size:23px;font-weight:900}
+dialog p{font-size:14.5px;line-height:1.62;margin:13px 0}
+.again{background:var(--yellow);width:100%;height:46px;font-size:17px}
+@media(max-width:620px){.top{font-size:15px}.brand{gap:6px}.brand svg{width:29px}.tools{gap:8px}.tools button{height:37px;font-size:13px}.sound{width:37px}.help{padding:0 10px 0 8px;gap:4px}.tools svg{width:18px}.page{min-height:96svh}.decor .outer{display:none}.hint{margin-top:20px}.tag,.key{border-width:1.65px}}
+@media(max-width:355px){.tag{width:97%;gap:.65cqw;font-size:10.5px}.tools{gap:6px}.brand{font-size:13px}}
+@media(max-width:970px) and (min-width:621px){.decor .outer{display:none}}
+@media(max-width:970px) and (min-aspect-ratio:1/1){.decor .outer{display:block}}
+@media(max-width:620px) and (min-aspect-ratio:1/2){.decor .outer{display:none}}
+@media(max-width:620px) and (max-aspect-ratio:1/2) and (min-height:700px){
+.decor .outer{display:block}
+.decor .outer>*{display:none}
+.decor .outer>g:first-child{display:block;transform:translate(148px,-195px) scale(.76)}
+.decor .outer>g:first-child path:last-child{display:none}
+.decor .outer>g:nth-child(3){display:block;transform:translate(410px,-89px) rotate(-9deg) scale(.59)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 40 36" stroke="#28283d" stroke-width="2.6" stroke-linejoin="round">
+<rect x="13" y="3" width="14" height="10" rx="3" fill="none"/><rect x="2" y="9" width="36" height="24" rx="5" fill="#ff5b4c"/><path d="M2 16q18 10 36 0" fill="none"/><rect x="16.5" y="18" width="7" height="7" rx="1.5" fill="#ffde54"/></svg>솔데스크 취업지원부</div>
+<div class="tools">
+<button class="sound" type="button" aria-label="효과음" aria-pressed="false" title="효과음 켜기">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h4l6-5v16l-6-5H2Z" fill="currentColor"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 8q3.5 4 0 8m3-11q6 7 0 14"/></svg>
+</button>
+<button class="help" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.35" fill="none" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 13.7M12 17h.01"/></svg>이용 방법</button>
+</div></header>
+<main>
+<h1 class="sr">JOB판기</h1>
+<div class="stage">
+<svg class="decor" viewBox="-224 0 1008 692" aria-hidden="true" stroke="#28283d" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<ellipse cx="281" cy="679" rx="321" ry="13" fill="#e7cfa1" stroke="none" opacity=".65"/>
+<g class="outer">
+<g fill="#ffda4b"><path d="M-93 136Q-86 172 -59 176Q-86 183 -93 217Q-100 183 -127 176Q-100 172 -93 136Z"/><path d="M-45 111Q-42 129 -28 131Q-42 134 -45 152Q-49 134 -63 131Q-49 129 -45 111Z"/>
+<path d="M653 465Q658 497 684 501Q658 506 653 537Q647 506 622 501Q647 497 653 465Z"/></g>
+<path stroke="#f05b48" stroke-width="7" d="M-55 436l-27-13m24 45-39 4m52 22-19 16"/>
+<g transform="translate(596 174) rotate(-10)">
+<path d="M0 142C39 160 116 133 92 105C65 77 33 134 82 135C135 136 146 67 129 40" stroke-width="3" stroke-dasharray="8 12"/>
+<path d="m12 34 130-42-48 85-31-27-29 22 5-27Z" fill="#fffdf5"/><path d="m39 45 103-53-79 58-29 22Z" fill="#88baf9"/><path d="m34 72 15-34 93-46-103 53Z" fill="#417cef"/></g>
+<path d="M-152 328v21m-10-10h20M607 398v22m-11-11h22" stroke="#292c3d" stroke-width="4.5"/>
+</g></svg>
+<div class="machine">
+<svg aria-hidden="true" class="artwork" viewBox="0 0 560 692" stroke="#28283d" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<defs>
+<pattern id="led" width="4.5" height="4.5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#99ffcf" opacity=".17" stroke="none"/></pattern>
+<pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.15" fill="#619bc3" opacity=".21" stroke="none"/></pattern>
+<clipPath id="glass"><rect x="47" y="172" width="326" height="324" rx="14"/></clipPath>
+</defs>
+<g fill="#48475a"><rect x="53" y="634" width="74" height="42" rx="10"/><rect x="431" y="634" width="74" height="42" rx="10"/></g>
+<rect x="19" y="18" width="533" height="644" rx="39" fill="#ce393e"/>
+<rect x="8" y="7" width="530" height="642" rx="37" fill="#ff5648"/>
+<path d="M16 182V45Q16 15 46 15H485" stroke="#ff9980" stroke-width="7"/>
+<path d="M17 199v16" stroke="#ff9980" stroke-width="7"/>
+<path d="M529 490v118q0 32-32 32H49" stroke="#eb4140" stroke-width="8"/>
+<rect x="32" y="35" width="481" height="109" rx="20" fill="#c83b41"/>
+<rect x="32" y="30" width="481" height="108" rx="20" fill="#fff6d9"/>
+<path d="M41 111V52Q41 39 54 39H485" stroke="white" stroke-width="7"/>
+<g stroke="#ff5946" stroke-width="7"><path d="M77 62l22 9M65 84h28M77 106l22-9M466 62l-22 9M478 84h-28M466 106l-22-9"/></g>
+<g transform="translate(126 48) skewX(-5) scale(.96 1)" stroke="#28283d" stroke-width="6" paint-order="stroke fill" fill="#437ef7">
+<g id="letters">
+<path d="M15 4H50V44Q50 68 25 68Q1 68 1 45H18Q18 53 25 53Q32 53 32 44V19H15Z"/>
+<path fill-rule="evenodd" d="M86 3Q116 3 116 35Q116 68 86 68Q56 68 56 35Q56 3 86 3M86 19Q75 19 75 35Q75 52 86 52Q97 52 97 35Q97 19 86 19"/>
+<path fill-rule="evenodd" d="M123 4H153Q177 4 177 21Q177 31 168 34Q180 37 180 49Q180 67 155 67H123ZM141 18V29H152Q158 29 158 23Q158 18 152 18ZM141 41V53H153Q161 53 161 47Q161 41 153 41Z"/>
+<path fill="#ff5747" fill-rule="evenodd" d="M192 5H231V16H227V28H231V39H191V28H195V16H192ZM207 16V28H215V16ZM236 2H249V18H256V30H249V49H236ZM199 45H213V55H250V67H199ZM262 6H292V20Q292 45 269 57L261 46Q279 36 279 20V18H262ZM299 2H313V67H299Z"/>
+</g></g>
+<rect x="32" y="163" width="354" height="351" rx="23" fill="#c83b41"/>
+<rect x="32" y="158" width="354" height="350" rx="23" fill="#fff4da"/>
+<g clip-path="url(#glass)" stroke="none">
+<rect x="46" y="171" width="329" height="328" fill="#bce8fa"/>
+<rect x="46" y="171" width="329" height="328" fill="url(#dots)"/>
+<path d="M111 171h56L30 426v-98ZM181 171h20L40 470v-38ZM350 179h37v90L248 500h-72ZM385 299v28L286 507h-15Z" fill="white" opacity=".34"/>
+<path fill="#6faad3" opacity=".5" d="M47 172h326v11H59v313H47ZM47 337h326v15H47Z"/>
+<g fill="#fffcef" stroke="#28283d" stroke-width="3.6"><path d="M46 290H375V339H46Z"/><path d="M46 450H375V505H46Z"/></g>
+<path d="M48 332h325M48 493h325" stroke="#d7d7dc" stroke-width="8"/>
+</g>
+<rect x="46" y="171" width="327" height="325" rx="14" stroke-width="3.7"/>
+<rect x="402" y="163" width="111" height="351" rx="19" fill="#bf3a3e"/>
+<rect x="402" y="158" width="111" height="350" rx="19" fill="#fff4da"/>
+<path d="M410 475V181Q410 166 423 166H489" stroke="white" stroke-width="5"/>
+<rect x="414" y="176" width="86" height="65" rx="10" fill="#253b43" stroke-width="3.5"/>
+<rect x="415" y="177" width="84" height="63" rx="10" fill="url(#led)" stroke="none"/>
+<path d="M417 362H498" stroke="#dcbf99" stroke-width="3.5"/>
+<rect x="421" y="380" width="72" height="34" rx="9" fill="#bac5d1" stroke-width="3.8"/>
+<path d="M431 387h47" stroke="#f4f8fa" stroke-width="3"/>
+<path d="M435 398h44" stroke-width="8.5"/>
+<circle cx="457" cy="463" r="37" fill="#ebcfab" stroke-width="3.4"/>
+<rect x="32" y="533" width="354" height="94" rx="16" fill="#cd393e"/>
+<rect x="32" y="528" width="354" height="94" rx="16" fill="#fff0cd"/>
+<rect x="45" y="540" width="328" height="70" rx="10" fill="#262539" stroke-width="3.8"/>
+<path d="M48 553H370V587Q370 596 360 596H58Q48 596 48 586Z" fill="#444459" stroke="none"/>
+<path d="M54 554H363" stroke="#606077" stroke-width="4"/>
+<g stroke-width="7.5"><path d="M422 554h70M422 574h70M422 594h70"/></g>
+</svg>
+
+<!-- A1: 커피·운세 -->
+<a class="slot chosen" data-code="A1" data-title="커피·운세" data-hint="원하는 메뉴를 눌러보세요!" href="coffee.html">
+<svg class="product" viewBox="0 0 140 115" aria-hidden="true" fill="none" stroke="#28283d" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="71" cy="105" rx="42" ry="6" fill="#608cb1" opacity=".39" stroke="none"/>
+<g transform="rotate(-8 70 65)">
+<path d="M35 31L43 95Q44 104 54 104H84Q94 104 95 95L103 31Z" fill="#fff9e7"/>
+<path d="M36 33l2 16h62l2-16" stroke="none" fill="#f3c598"/>
+<path d="M36 50H102L98 88H40Z" fill="#ffac63"/>
+<path d="M44 55l3 26" stroke="#ffdf95" stroke-width="5"/>
+<path d="M34 29L38 17Q39 13 45 13H93Q99 13 100 17L105 29Z" fill="#955642"/>
+<path d="M45 20h26" stroke="#e29b6e" stroke-width="4"/>
+<rect x="29" y="25" width="81" height="13" rx="5" fill="#724538"/>
+<path d="M36 30h21" stroke="#bd8266" stroke-width="3"/>
+<path d="M56 63v6m25-6v6" stroke-width="5"/>
+<path d="M63 72q5 8 11 0" stroke-width="3.2"/>
+<path d="M51 74h5m25 0h5" stroke="#ff705d" stroke-width="5"/>
+</g>
+<path d="M108 66C98 50 104 44 113 50C121 37 137 49 108 66Z" fill="#ff655f" stroke-width="3"/>
+<path d="M18 54v15m-7-7h14" stroke-width="3.6"/>
+<g transform="rotate(30 110 96)" stroke-width="3"><ellipse cx="110" cy="96" rx="8" ry="12" fill="#b66e46"/><path d="M111 85c-7 9 5 12-2 22"/></g></svg>
+<span class="tag"><span class="code">A1</span>커피·운세</span>
+</a>
+
+<!-- A2: 면접 400 -->
+<a class="slot" data-code="A2" data-title="면접 400" data-hint="8개 직무 · 400문항 실전 면접을 연습해 보세요!" href="interview.html">
+<svg class="product" viewBox="0 0 140 115" aria-hidden="true" stroke="#28283d" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<ellipse cx="69" cy="105" rx="47" ry="6" fill="#608cb1" opacity=".39" stroke="none"/>
+<g transform="rotate(6 70 60)">
+<rect x="24" y="31" width="83" height="70" rx="9" fill="#3564cc"/>
+<path d="M33 69V23Q33 17 39 17H87L102 32V69Z" fill="#fffcf0"/>
+<path d="M87 17V32H102" fill="#c5e2ff" stroke-width="3"/>
+<path d="M45 30h19M45 40h37" stroke-width="4" stroke="#8589a5"/>
+<path d="M24 96l-5-40Q18 49 26 49H49Q54 49 58 55L62 59H106Q114 59 113 67L108 96Q107 104 99 104H33Q25 104 24 96Z" fill="#568bff"/>
+<path d="m27 58 4 31" stroke="#a0d6ff" stroke-width="5"/>
+<path d="M52 73v6m28-6 6 4-6 2" stroke-width="4.7"/>
+<path d="M60 82q6 9 12 0" stroke-width="3.2"/>
+<path d="M43 85h5m34 0h5" stroke="#ffa2a2" stroke-width="5"/>
+</g><path d="M77 22Q77 6 101 6Q126 6 126 23Q126 37 108 39L95 48L94 39Q77 36 77 22Z" fill="#ffdb51" stroke-width="3.2"/>
+<path d="M91 23h.1m10 0h.1m10 0h.1" stroke-width="5"/><path d="M10 27h11m-5-6v12" stroke-width="3.5"/></svg>
+<span class="tag"><span class="code">A2</span>면접 400</span>
+</a>
+
+<!-- B1: 이력서·포폴 템플릿 (구글 드라이브 새 창 연결) -->
+<a class="slot row2" data-code="B1" data-title="이력서·포폴 템플릿" data-external="true" data-hint="이력서·포트폴리오 샘플과 양식 폴더가 새 창으로 열립니다!" href="https://drive.google.com/drive/folders/1vlkWJYN8crW4LMKb7JzcnMifwSM3VwLY" target="_blank" rel="noopener noreferrer" aria-label="B1 이력서·포폴 템플릿 (새 창)">
+<svg class="product" viewBox="0 0 140 115" aria-hidden="true" stroke="#28283d" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<ellipse cx="70" cy="104" rx="45" ry="6" fill="#608cb1" opacity=".38" stroke="none"/>
+<g transform="rotate(-6 70 60)">
+  <!-- 민트/그린 클립보드 -->
+  <rect x="29" y="18" width="76" height="84" rx="11" fill="#32c48d"/>
+  <path d="M36 27v62" stroke="#8ff0cb" stroke-width="4.5"/>
+  <!-- 종이 문서 -->
+  <rect x="38" y="25" width="58" height="69" rx="5" fill="#fffdf3"/>
+  <!-- 상단 클립 -->
+  <rect x="52" y="11" width="30" height="16" rx="5" fill="#ffda50"/>
+  <circle cx="67" cy="18" r="2.6" fill="#28283d" stroke="none"/>
+  <!-- 프로필 아이콘 + 이력서 라인 -->
+  <rect x="46" y="34" width="16" height="16" rx="4" fill="#cbe7ff" stroke-width="2.8"/>
+  <path d="M68 39h20M68 47h16" stroke="#626878" stroke-width="3.4"/>
+  <path d="M47 61h40M47 71h35M47 81h24" stroke="#626878" stroke-width="3.4"/>
+</g>
+<!-- 귀여운 체크 뱃지 + 연필 -->
+<circle cx="106" cy="79" r="15" fill="#ffda50" stroke-width="3.2"/>
+<path d="M99 79l5 5 9-10" stroke="#28283d" stroke-width="3.8"/>
+<path d="M16 42v13m-6.5-6.5h13" stroke="#28283d" stroke-width="3.4"/>
+<circle cx="117" cy="34" r="3.5" fill="#ff655f" stroke="none"/>
+</svg>
+<span class="tag"><span class="code">B1</span>이력서·포폴</span>
+</a>
+
+<!-- B2: 플젝 아카이브 NEXT (외부 사이트 새 창 연결) -->
+<a class="slot row2" data-code="B2" data-title="플젝 아카이브 NEXT" data-external="true" data-hint="수료 과정 프로젝트 발표 자료 아카이브 (비밀번호는 강사님께 문의)" href="https://project-next-archive-1103.jobmate7979.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="B2 플젝 아카이브 NEXT (새 창)">
+<svg class="product" viewBox="0 0 140 115" aria-hidden="true" stroke="#28283d" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<ellipse cx="70" cy="104" rx="46" ry="6" fill="#608cb1" opacity=".38" stroke="none"/>
+<g transform="rotate(5 70 62)">
+  <!-- 보라색 아카이브 박스 -->
+  <rect x="26" y="42" width="84" height="58" rx="9" fill="#9c7cf4"/>
+  <path d="M33 52v38" stroke="#d5c7ff" stroke-width="4.5"/>
+  <!-- 박스 위 튀어나온 발표 슬라이드 카드 -->
+  <rect x="36" y="16" width="64" height="36" rx="6" fill="#fffdf3"/>
+  <path d="M46 27h24M46 36h16" stroke="#626878" stroke-width="3.4"/>
+  <rect x="76" y="24" width="15" height="15" rx="3" fill="#ffda50" stroke-width="2.6"/>
+  <!-- 박스 뚜껑 & 손잡이 -->
+  <rect x="21" y="34" width="94" height="15" rx="6" fill="#7c5ae6"/>
+  <rect x="54" y="61" width="28" height="10" rx="5" fill="#fff8e7" stroke-width="3"/>
+  <!-- 귀여운 눈/웃음 -->
+  <path d="M47 82v4m42-4v4" stroke-width="4.2"/>
+  <path d="M62 85q6 6 12 0" stroke-width="3"/>
+</g>
+<!-- 우측 상단 열쇠/별 포인트 -->
+<path d="M114 20Q117 31 127 33Q117 35 114 46Q111 35 101 33Q111 31 114 20Z" fill="#ffda50" stroke-width="2.8"/>
+<path d="M14 68h11m-5.5-5.5v11" stroke="#28283d" stroke-width="3.4"/>
+</svg>
+<span class="tag"><span class="code">B2</span>플젝 아카이브</span>
+</a>
+
+<output class="screen" aria-label="선택한 번호">A1</output>
+<button class="key" data-code="A1" aria-pressed="true" aria-label="A1 선택">A1</button>
+<button class="key right" data-code="A2" aria-pressed="false" aria-label="A2 선택">A2</button>
+<button class="key low" data-code="B1" aria-pressed="false" aria-label="B1 선택">B1</button>
+<button class="key right low" data-code="B2" aria-pressed="false" aria-label="B2 선택">B2</button>
+<button type="button" class="reset" aria-label="선택 초기화" title="선택 초기화">
+<svg viewBox="0 0 26 26" aria-hidden="true" stroke="#28283d" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a9 9 0 1 1 0 7M4 4v7h7"/></svg></button>
+<a class="chute" href="coffee.html"><span aria-live="polite">커피·운세 꺼내기</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</div>
+</div>
+<p class="hint"><svg aria-hidden="true" viewBox="0 0 30 30" stroke="#28283d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" fill="#ffdb52"><path d="M12 27 7 19q-2-5 2-4l3 3V7a2.4 2.4 0 0 1 4.8 0v6q3-2 5 1 4-1 5 4l-2 9Z"/><path d="m5 3 2 2M2 10h3M21 5l2-2"/></svg><span>원하는 메뉴를 눌러보세요!</span></p>
+</main></div>
+<dialog aria-labelledby="guide">
+<h2 id="guide">JOB판기 이용 방법</h2>
+<p><b>A1 커피·운세</b>에서 오늘의 생년월일 운세, 종각역 찐맛집 랭킹, 포춘쿠키, 이달의 커피 뽑기를 즐겨 보세요.</p>
+<p><b>A2 면접 400</b>에서는 8개 직무별 실전 면접 질문을 뽑고, 직접 답해 본 뒤 면접 의도와 답변 팁을 확인하세요.</p>
+<p><b>B1 이력서·포폴 템플릿</b>에서 이력서·포트폴리오 작성용 샘플과 양식을 바로 내려받을 수 있어요.</p>
+<p><b>B2 플젝 아카이브 NEXT</b>에서는 수료 과정의 프로젝트 발표 자료를 볼 수 있어요. (비밀번호는 담당 강사님께 요청해 확인하세요.)</p>
+<form method="dialog"><button class="again">확인</button></form></dialog>
+<script>
+const $=s=>document.querySelector(s), all=s=>document.querySelectorAll(s);
+const guide=$('dialog'),sound=$('.sound'),chute=$('.chute'),hint=$('.hint span');
+let ctx, enabled=false;
+function beep(f=580){
+ if(!enabled)return;
+ try{
+  ctx??=new (window.AudioContext||window.webkitAudioContext)();
+  if(ctx.state==='suspended')ctx.resume();
+  const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime;
+  osc.type='sine';osc.frequency.value=f;
+  osc.frequency.setValueAtTime(f*1.45,t+.065);
+  gain.gain.setValueAtTime(.075,t);gain.gain.exponentialRampToValueAtTime(.001,t+.17);
+  osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(t+.18);
+ }catch{}
+}
+function volume(on){
+ enabled=on;sound.setAttribute('aria-pressed',String(on));sound.title=on?'효과음 끄기':'효과음 켜기';
+}
+try{volume(localStorage.getItem('jobpangi-sound')==='on')}catch{}
+sound.onclick=()=>{volume(!enabled);beep();try{localStorage.setItem('jobpangi-sound',enabled?'on':'off')}catch{}};
+$('.help').onclick=()=>{beep();guide.showModal()};
+guide.onclick=e=>{if(e.target===guide && !guide.matches(':hover'))guide.close()};
+const toneMap={A1:510,A2:620,B1:700,B2:780};
+function select(code){
+ const item=$('.slot[data-code="'+code+'"]');
+ if(!item)return;
+ const title=item.dataset.title||item.querySelector('.tag').lastChild.textContent;
+ const isExt=item.dataset.external==='true';
+ $('.screen').textContent=code;
+ all('.slot').forEach(el=>el.classList.toggle('chosen',el===item));
+ all('.key').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.code===code)));
+ chute.href=item.getAttribute('href')||'#';
+ if(isExt){
+  chute.setAttribute('target','_blank');
+  chute.setAttribute('rel','noopener noreferrer');
+ }else{
+  chute.removeAttribute('target');
+  chute.removeAttribute('rel');
+ }
+ chute.querySelector('span').textContent=title+' 꺼내기';
+ hint.textContent=item.dataset.hint||'원하는 메뉴를 눌러보세요!';
+ beep(toneMap[code]||580);
+}
+all('[data-code]').forEach(el=>el.addEventListener('click',()=>select(el.dataset.code)));
+$('.reset').onclick=()=>select('A1');
+chute.onclick=()=>beep(710);
+</script></body></html>

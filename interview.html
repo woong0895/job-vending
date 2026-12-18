@@ -1,179 +1,88 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JOB판기 | 오늘의 5분 실전 면접</title>
-  <link rel="icon" type="image/x-icon" href="favicon.ico" />
-  <link rel="apple-touch-icon" href="favicon.png" />
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 20px 16px 40px;
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background: #f4f6fa;
-      color: #1a1f2c;
-    }
-    .wrap {
-      max-width: 480px;
-      margin: 0 auto;
-    }
-    .header {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-    .header img {
-      width: 180px;
-      height: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.12));
-      margin-bottom: 8px;
-    }
-    .wordmark { display: inline-block; margin-bottom: 12px; padding: 6px 14px; border-radius: 999px; background: #e8edfa; color: #243e75; font-weight: 800; font-size: 15px; }
-    button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #759ded; outline-offset: 3px; }
-    .source-note { font-size: 13px; color: #626d81; margin: 0 0 10px; }
-    .references { margin-top: 12px; padding: 12px; font-size: 13px; color: #5b6475; line-height: 1.65; }
-    .references summary { cursor: pointer; font-weight: 700; }
-    .references a { color: #2859a6; }
-    .header h1 {
-      font-size: 22px;
-      margin: 0 0 6px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-    }
-    .header p {
-      margin: 0;
-      font-size: 13px;
-      color: #5b6475;
-    }
-    .card {
-      background: #fff;
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 6px 20px rgba(20, 30, 60, 0.06);
-      margin-bottom: 14px;
-    }
-    .section-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: #6b7280;
-      margin-bottom: 10px;
-    }
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    .iv-tab {
-      border: 1px solid #dde2ec;
-      background: #f8f9fc;
-      color: #374151;
-      border-radius: 10px;
-      padding: 10px 4px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .iv-tab.active {
-      background: #1e293b;
-      color: #fff;
-      border-color: #1e293b;
-      box-shadow: 0 3px 8px rgba(30, 41, 59, 0.25);
-    }
-    .result-badge {
-      display: inline-block;
-      background: #eef2ff;
-      color: #3730a3;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .question-text {
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.45;
-      color: #111827;
-      margin: 0 0 14px;
-      word-break: keep-all;
-    }
-    .info-block {
-      background: #f8fafc;
-      border: 1px solid #edf0f5;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      font-size: 16px;
-      line-height: 1.65;
-      word-break: keep-all;
-    }
-    .info-block.tip {
-      background: #fff5f5;
-      border-color: #ffe0e0;
-    }
-    .info-title {
-      font-weight: 800;
-      margin-bottom: 4px;
-      font-size: 14px;
-      color: #334155;
-    }
-    .info-block.tip .info-title {
-      color: #c92a2a;
-    }
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .btn-primary {
-      flex: 1;
-      border: none;
-      border-radius: 12px;
-      background: #2563eb;
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 13px 12px;
-      cursor: pointer;
-    }
-    .btn-secondary {
-      border: 1px solid #d1d5db;
-      border-radius: 12px;
-      background: #fff;
-      color: #374151;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 13px 14px;
-      cursor: pointer;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .empty-msg {
-      text-align: center;
-      color: #6b7280;
-      font-size: 14px;
-      padding: 20px 8px;
-      line-height: 1.6;
-    }
-    .footer-note {
-      text-align: center;
-      font-size: 11px;
-      color: #8b95a5;
-      margin-top: 12px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff6df">
+<title>면접 400 · JOB판기 | 솔데스크 취업지원부</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='1' width='28' height='30' rx='5' fill='%23ff5346' stroke='%2326293d' stroke-width='2'/%3E%3Crect x='6' y='5' width='20' height='15' rx='2' fill='%23fff5cb'/%3E%3Cpath d='M11 10v3m10-3v3M9 25h14' stroke='%2326293d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#28283d;--ivory:#fff8e7;--yellow:#ffda50;--red:#ff5347;--blue:#427ff5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background-color:#fff6df;background-image:radial-gradient(#eddfbd 1.15px,transparent 1.3px);background-position:center;background-size:23px 23px;color:var(--ink);font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none;touch-action:manipulation}
+button{border:0;padding:0;background:none}
+a:focus-visible,button:focus-visible{outline:4px solid #1447c4;outline-offset:3px}
+svg{display:block;overflow:visible;pointer-events:none}
+[hidden]{display:none!important}
+.brand{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:900;letter-spacing:-.05em}
+.brand svg{width:33px}
+.sub{max-width:625px;margin:0 auto;padding:24px 16px 38px;letter-spacing:-.04em}
+.sub nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;font-weight:900}
+.home{font-weight:850;font-size:14px;background:var(--ivory);border:2px solid var(--ink);box-shadow:0 2px var(--ink);padding:8px 12px;border-radius:22px}
+.home:hover,.iv-tab:hover,.btn-secondary:hover{background:#ffe7a0}
+.home:active,.btn-primary:active,.btn-secondary:active{box-shadow:none;transform:translateY(2px)}
+.sub .card{background:#fffef8;border:3px solid var(--ink);border-radius:23px;padding:clamp(15px,4vw,24px);box-shadow:4px 5px var(--ink);margin-bottom:22px}
+.sub h1{font-size:clamp(22px,5vw,28px);font-weight:900;margin:9px 0 8px;line-height:1.35}
+.sub h2{font-size:21px;font-weight:900;line-height:1.48;margin:10px 0 18px}
+.result-badge{background:#cbe7ff;display:inline-block;padding:5px 12px;border:2px solid var(--ink);border-radius:30px;font-size:14px;font-weight:850}
+.sub .header{text-align:center;margin-bottom:22px}
+.sub .header p,.source-note,.references,.footer-note{font-size:14px;color:#505265;line-height:1.65;margin:8px 0}
+.sub .header svg{margin:0 auto;width:104px;height:84px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.iv-tab{background:var(--ivory);border:2px solid var(--ink);border-radius:10px;font-size:clamp(12px,3.2vw,15px);font-weight:800;padding:10px 0;white-space:nowrap;letter-spacing:-.05em}
+.iv-tab.active{background:var(--yellow);box-shadow:0 2px var(--ink)}
+.section-label{margin-bottom:10px;font-weight:900}
+.btn-row{display:flex;gap:10px;margin-top:20px}
+.btn-primary,.btn-secondary{border-radius:13px;padding:13px 8px;border:2px solid var(--ink);font-size:15px;font-weight:900;box-shadow:0 3px var(--ink);text-align:center}
+.btn-primary{flex:1;background:var(--yellow)}
+.btn-secondary{background:#fffef8;flex:.8}
+.btn-primary:hover{background:#ffc63d}
+.info-block{padding:12px 15px;font-size:16px;background:#f1f6ff;line-height:1.65;border-radius:14px;margin:10px 0;overflow-wrap:anywhere}
+.info-title{font-weight:900;color:#25449b;margin-bottom:4px;font-size:14px}
+.tip{background:#ffede5}.tip .info-title{color:#ac2f24}
+summary{cursor:pointer;font-weight:800}
+.references a{text-decoration:underline;color:#204997}
+.footer-note{text-align:center;font-size:13px}
+.references{margin:24px 0;overflow-wrap:anywhere}
+@media(max-width:400px){.sub nav{gap:6px}.brand{font-size:14px}.home{font-size:13px}.sub .card{padding:13px}.sub h2{font-size:18px}.btn-primary,.btn-secondary{font-size:13px}.tabs{gap:5px}.info-block{font-size:15px}}
+</style>
 </head>
 <body>
+<section id="interview" class="sub">
+  <nav>
+    <a href="index.html" class="home">← JOB판기</a>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 40 36" stroke="#28283d" stroke-width="2.6" stroke-linejoin="round">
+        <rect x="13" y="3" width="14" height="10" rx="3" fill="none"/>
+        <rect x="2" y="9" width="36" height="24" rx="5" fill="#ff5b4c"/>
+        <path d="M2 16q18 10 36 0" fill="none"/>
+        <rect x="16.5" y="18" width="7" height="7" rx="1.5" fill="#ffde54"/>
+      </svg>솔데스크 취업지원부
+    </div>
+  </nav>
+
   <div class="wrap">
     <div class="header">
-      <img src="favicon.png" alt="JOB판기" onerror="this.style.display='none'" />
-      <h1>🎯 오늘의 5분 실전 면접</h1>
-      <p>직무를 고르고 질문·답변 구조·주의점을 한 번에 확인하세요.</p>
+      <svg class="product" viewBox="0 0 140 115" aria-hidden="true" stroke="#28283d" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <ellipse cx="69" cy="105" rx="47" ry="6" fill="#608cb1" opacity=".39" stroke="none"/>
+        <g transform="rotate(6 70 60)">
+          <rect x="24" y="31" width="83" height="70" rx="9" fill="#3564cc"/>
+          <path d="M33 69V23Q33 17 39 17H87L102 32V69Z" fill="#fffcf0"/>
+          <path d="M87 17V32H102" fill="#c5e2ff" stroke-width="3"/>
+          <path d="M45 30h19M45 40h37" stroke-width="4" stroke="#8589a5"/>
+          <path d="M24 96l-5-40Q18 49 26 49H49Q54 49 58 55L62 59H106Q114 59 113 67L108 96Q107 104 99 104H33Q25 104 24 96Z" fill="#568bff"/>
+          <path d="m27 58 4 31" stroke="#a0d6ff" stroke-width="5"/>
+          <path d="M52 73v6m28-6 6 4-6 2" stroke-width="4.7"/>
+          <path d="M60 82q6 9 12 0" stroke-width="3.2"/>
+          <path d="M43 85h5m34 0h5" stroke="#ffa2a2" stroke-width="5"/>
+        </g>
+        <path d="M77 22Q77 6 101 6Q126 6 126 23Q126 37 108 39L95 48L94 39Q77 36 77 22Z" fill="#ffdb51" stroke-width="3.2"/>
+        <path d="M91 23h.1m10 0h.1m10 0h.1" stroke-width="5"/>
+        <path d="M10 27h11m-5-6v12" stroke-width="3.5"/>
+      </svg>
+      <h1>실전 면접 400</h1>
+      <p>직무를 고르고 먼저 답한 뒤, 아래 팁을 펼쳐 보세요.</p>
     </div>
 
     <div class="card">
@@ -197,19 +106,33 @@
         </div>
       </div>
       <div class="btn-row">
-        <button class="btn-primary" id="draw-btn">🎲 다른 질문 뽑기</button>
-        <a class="btn-secondary" href="./">메인 JOB판기</a>
+        <button class="btn-primary" id="draw-btn">다른 질문 뽑기</button>
+        <a class="btn-secondary" href="index.html">메인 JOB판기</a>
       </div>
     </div>
 
     <div class="footer-note">
-      SOLDESK 취업지원부 · 8개 직무 · 400문항<br />실제 후기 기반·제공 문항·추가 예상 질문을 구분했습니다.
+      SOLDESK 취업지원부 · 8개 직무 · 400문항<br />
+      기업명 보호를 위해 모든 문항의 기업명은 첫 글자만 표기(**)했습니다.
     </div>
   </div>
 
-  <details class="references wrap"><summary>문항 안내 · 참고 자료</summary><p>기존 제공 문항 224개를 검토·보완하고 예상 질문 176개를 추가했습니다. 각 직무 50개씩이며 새로 만든 질문은 기업 기출로 표시하지 않습니다. 출제 의도는 학습용 해석이며 특정 답변이 합격을 보장하지 않습니다.</p><p>본인이 수행한 범위로 답하고, 경험이 없다면 학습·실습 범위를 구분하세요. 질문은 직무별로 한 바퀴를 돌 때까지 중복 없이 뽑힙니다.</p><ul><li><a href="https://developer.hashicorp.com/terraform/language/backend/s3" target="_blank" rel="noopener">Terraform S3 state·locking</a></li><li><a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/engine-compatibility.html" target="_blank" rel="noopener">TensorRT 엔진 호환성</a></li><li><a href="https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html" target="_blank" rel="noopener">MQTT 5.0 전달 품질</a></li><li><a href="https://docs.espressif.com/projects/esp-idf/en/v5.0/esp32/api-reference/system/freertos.html" target="_blank" rel="noopener">ESP-IDF 태스크·지연</a></li><li><a href="https://github.com/ros2/design/blob/gh-pages/articles/qos.md" target="_blank" rel="noopener">ROS 2 QoS 설계</a></li><li><a href="https://www.3ds.com/products/catia/blog/catia-jewel-talk-7-quantum-leap-product-manufacturing-information-catia-generative-tolerancing" target="_blank" rel="noopener">CATIA 공차·모델 정의</a></li></ul></details>
+  <details class="references wrap">
+    <summary>문항 안내 · 참고 자료</summary>
+    <p>8개 직무별 각 50문항(총 400문항)으로 구성되어 있으며, 직무별로 한 바퀴를 돌 때까지 중복 없이 뽑힙니다. 기업 정보 보호를 위해 문항에 표기된 기업명은 모두 첫 글자 외 **로 익명 처리했습니다.</p>
+    <p>본인이 수행한 범위로 답하고, 경험이 없다면 학습·실습 범위를 솔직하게 구분해 답변해 보세요.</p>
+    <ul>
+      <li><a href="https://developer.hashicorp.com/terraform/language/backend/s3" target="_blank" rel="noopener">Terraform S3 state·locking</a></li>
+      <li><a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/engine-compatibility.html" target="_blank" rel="noopener">TensorRT 엔진 호환성</a></li>
+      <li><a href="https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html" target="_blank" rel="noopener">MQTT 5.0 전달 품질</a></li>
+      <li><a href="https://docs.espressif.com/projects/esp-idf/en/v5.0/esp32/api-reference/system/freertos.html" target="_blank" rel="noopener">ESP-IDF 태스크·지연</a></li>
+      <li><a href="https://github.com/ros2/design/blob/gh-pages/articles/qos.md" target="_blank" rel="noopener">ROS 2 QoS 설계</a></li>
+      <li><a href="https://www.3ds.com/products/catia/blog/catia-jewel-talk-7-quantum-leap-product-manufacturing-information-catia-generative-tolerancing" target="_blank" rel="noopener">CATIA 공차·모델 정의</a></li>
+    </ul>
+  </details>
   <script src="interview-data.js"></script>
   <script>
+    (()=>{
     const interviewData = window.interviewData || {};
     let currentRole = "공통·인성";
     const bags = {};
@@ -239,9 +162,9 @@
 
       document.getElementById("result-area").innerHTML = `
         <div class="result-badge">${escapeText(role)} · ${list.length - bags[role].length} / ${list.length}</div>
-        <div class="source-note">${escapeText(item.s || "제공 문항")}</div>
+        <div class="source-note">${escapeText(item.s || "실전 면접 문항")}</div>
         <h2 class="question-text">Q. ${escapeText(item.q)}</h2>
-        <div class="info-block">
+        <details><summary>답변 팁과 주의점 보기</summary><div class="info-block">
           <div class="info-title">👀 면접관 속마음 (의도·추정)</div>
           <div>${escapeText(item.i)}</div>
         </div>
@@ -250,9 +173,9 @@
           <div>${escapeText(item.k)}</div>
         </div>
         <div class="info-block tip">
-          <div class="info-title">🎯 실전 주의점 · 꼬리질문</div>
+          <div class="info-title">🎯 3초 팁 · 주의점</div>
           <div>${escapeText(item.t)}</div>
-        </div>
+        </div></details>
       `;
     }
 
@@ -271,6 +194,8 @@
     });
 
     renderRandom(currentRole);
+    })();
   </script>
+</section>
 </body>
 </html>

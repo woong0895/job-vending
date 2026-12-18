@@ -1,608 +1,448 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>쉬는 시간 5초 컷! 취업 JOB판기</title>
-  <link rel="icon" type="image/x-icon" href="favicon.ico" />
-  <link rel="apple-touch-icon" href="favicon.png" />
-  <style>
-    :root {
-      --bg: #f4f6fb;
-      --card: #ffffff;
-      --text: #1f2430;
-      --muted: #6b7280;
-      --primary: #4f46e5;
-      --primary-soft: #eef2ff;
-      --accent: #f59e0b;
-      --danger: #ef4444;
-      --success: #10b981;
-      --naver: #03c75a;
-      --border: #e5e7eb;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#fff6df">
+<title>커피·운세 · JOB판기 | 솔데스크 취업지원부</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='1' width='28' height='30' rx='5' fill='%23ff5346' stroke='%2326293d' stroke-width='2'/%3E%3Crect x='6' y='5' width='20' height='15' rx='2' fill='%23fff5cb'/%3E%3Cpath d='M11 10v3m10-3v3M9 25h14' stroke='%2326293d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#28283d;
+  --muted:#5a5d72;
+  --ivory:#fff8e7;
+  --card:#fffef8;
+  --yellow:#ffda50;
+  --yellow-hover:#ffc63d;
+  --red:#ff5347;
+  --blue:#427ff5;
+  --sky:#cbe7ff;
+  --naver:#03c75a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  background-color:#fff6df;
+  background-image:radial-gradient(#eddfbd 1.15px,transparent 1.3px);
+  background-position:center;
+  background-size:23px 23px;
+  color:var(--ink);
+  font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  word-break:keep-all;
+  min-height:100svh;
+}
+button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none;touch-action:manipulation}
+svg{display:block;overflow:visible;pointer-events:none}
+.hidden{display:none!important}
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+.sub{max-width:486px;margin:0 auto;padding:22px 16px 38px;letter-spacing:-.04em}
+.sub nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;font-weight:900;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:900;letter-spacing:-.05em}
+.brand svg{width:30px}
+.home{
+  font-weight:850;font-size:13.5px;background:var(--ivory);
+  border:2.2px solid var(--ink);box-shadow:0 2.5px var(--ink);
+  padding:7px 13px;border-radius:22px;transition:transform .1s,box-shadow .1s,background .12s;
+}
+.home:hover{background:#ffe7a0}
+.home:active{box-shadow:none;transform:translateY(2.5px)}
 
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 16px;
-    }
+.header{text-align:center;margin-bottom:18px}
+.header .stamp{
+  background:var(--sky);display:inline-block;padding:4px 12px;
+  border:2px solid var(--ink);border-radius:30px;font-size:13px;font-weight:850;
+  margin-bottom:8px;
+}
+.header .product{width:128px;height:106px;margin:6px auto 6px}
+.header h1{font-size:clamp(22px,5.5vw,27px);font-weight:900;margin:4px 0 6px;line-height:1.25}
+.header p{font-size:14px;color:var(--muted);margin:0;font-weight:600}
 
-    .app {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding-bottom: 28px;
-    }
+.card{
+  background:var(--card);border:3px solid var(--ink);border-radius:23px;
+  padding:clamp(16px,4vw,22px);box-shadow:4px 5px var(--ink);margin-bottom:16px;
+}
 
-    .header {
-      text-align: center;
-      padding: 10px 8px 4px;
-    }
+.menu-grid{display:flex;flex-direction:column;gap:11px}
+.menu-btn{
+  width:100%;border:2.3px solid var(--ink);background:var(--ivory);
+  border-radius:16px;padding:14px;display:flex;align-items:center;gap:13px;
+  text-align:left;box-shadow:0 3px var(--ink);
+  transition:transform .1s,box-shadow .1s,background .12s;
+}
+.menu-btn:hover{background:#ffefb5}
+.menu-btn:active{box-shadow:none;transform:translateY(3px)}
+.menu-icon{
+  font-size:26px;width:46px;height:46px;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;
+  background:#fffef8;border:2px solid var(--ink);flex-shrink:0;
+}
+.menu-title{font-size:16px;font-weight:900;color:var(--ink)}
+.menu-desc{font-size:12.5px;color:var(--muted);margin-top:2px;font-weight:600}
 
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
+.event-banner{
+  background:var(--red);color:#fffef8;border:3px solid var(--ink);
+  border-radius:20px;padding:15px 16px;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;width:100%;text-align:left;
+  box-shadow:4px 5px var(--ink);margin-bottom:16px;
+  transition:transform .1s,box-shadow .1s,filter .12s;
+}
+.event-banner:hover{filter:brightness(1.03)}
+.event-banner:active{box-shadow:none;transform:translate(3px,4px)}
+.event-banner strong{font-size:15.5px;font-weight:900;display:block}
+.event-banner span{font-size:12px;color:#fff4da;font-weight:600}
+.event-pill{
+  background:var(--yellow);color:var(--ink);border:2px solid var(--ink);
+  font-size:12.5px;font-weight:900;padding:7px 13px;border-radius:999px;
+  flex-shrink:0;box-shadow:0 2px var(--ink);
+}
 
-    .header h1 {
-      margin: 0;
-      font-size: 22px;
-      letter-spacing: -0.4px;
-    }
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.back-btn{
+  border:2px solid var(--ink);background:var(--ivory);color:var(--ink);
+  font-size:13px;font-weight:850;padding:6px 12px;border-radius:999px;
+  box-shadow:0 2px var(--ink);
+}
+.back-btn:hover{background:#ffe7a0}
+.back-btn:active{box-shadow:none;transform:translateY(2px)}
 
-    .header p {
-      margin: 6px 0 0;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
+.section-title{font-size:19px;font-weight:900;margin:0 0 6px}
+.section-sub{font-size:13px;color:var(--muted);margin:0 0 14px;font-weight:600;line-height:1.5}
 
-    .card {
-      background: var(--card);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
-      border: 1px solid rgba(229, 231, 235, 0.7);
-    }
+input[type="date"],input[type="text"],input[type="tel"],input[type="url"],select{
+  width:100%;padding:11px 13px;border-radius:12px;border:2px solid var(--ink);
+  font-size:14px;outline:none;background:#fff;font-family:inherit;color:var(--ink);font-weight:600;
+}
+input:focus,select:focus{background:#fffdf4;box-shadow:0 0 0 3px #cbe7ff}
 
-    .menu-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+.primary-btn{
+  width:100%;border:2.3px solid var(--ink);background:var(--yellow);color:var(--ink);
+  font-size:15px;font-weight:900;padding:12px;border-radius:14px;
+  box-shadow:0 3px var(--ink);margin-top:8px;
+}
+.primary-btn:hover{background:var(--yellow-hover)}
+.primary-btn:active{box-shadow:none;transform:translateY(3px)}
 
-    .menu-btn {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-align: left;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
+.outline-btn{
+  width:100%;border:2.2px dashed var(--ink);background:#eef6ff;color:#1d4ed8;
+  font-size:13.5px;font-weight:850;padding:11px;border-radius:13px;margin-bottom:12px;
+}
+.outline-btn:hover{background:#dbeafe}
 
-    .menu-btn:active { transform: scale(0.98); }
-    .menu-btn:hover {
-      border-color: var(--primary);
-      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.08);
-    }
+.result-box{
+  margin-top:14px;background:var(--ivory);border:2.2px solid var(--ink);
+  border-radius:16px;padding:15px;animation:fadeUp .22s ease;
+}
+.score-header{
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:2px dashed #d8c6a6;padding-bottom:10px;margin-bottom:12px;
+}
+.score-badge{
+  font-size:12px;font-weight:900;padding:4px 10px;border-radius:999px;
+  display:inline-block;margin-bottom:4px;border:1.8px solid var(--ink);
+}
+.grade-great{background:#bbf7d0;color:#14532d}
+.grade-good{background:#cbe7ff;color:#1e3a8a}
+.grade-meh{background:#ffda50;color:#28283d}
+.grade-bad{background:#fecaca;color:#991b1b}
 
-    .menu-icon {
-      font-size: 28px;
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg);
-      flex-shrink: 0;
-    }
+.score-num{font-size:32px;font-weight:900;letter-spacing:-1px}
+.fortune-summary{font-size:14.5px;font-weight:800;line-height:1.55;margin-bottom:12px}
 
-    .menu-title { font-size: 16px; font-weight: 700; color: var(--text); }
-    .menu-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.detail-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.detail-item{
+  background:#fffef8;border:1.8px solid var(--ink);border-radius:12px;
+  padding:10px 12px;font-size:13px;line-height:1.48;font-weight:600;
+}
+.detail-item strong{display:inline-block;min-width:72px;color:var(--ink);font-weight:900}
+.result-meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  font-size:12px;font-weight:800;background:#fffef8;
+  border:1.8px solid var(--ink);padding:4px 10px;border-radius:999px;
+}
 
-    .event-banner {
-      background: linear-gradient(135deg, #1f2430 0%, #374151 100%);
-      color: #fff;
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      border: none;
-      width: 100%;
-      text-align: left;
-      transition: transform 0.12s ease;
-    }
+.filter-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}
+.filter-btn{
+  border:2px solid var(--ink);background:#fffef8;color:var(--ink);
+  font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px;white-space:nowrap;
+}
+.filter-btn.active{background:var(--yellow);box-shadow:0 2px var(--ink)}
 
-    .event-banner:active { transform: scale(0.98); }
-    .event-banner strong { font-size: 15px; display: block; }
-    .event-banner span { font-size: 12px; color: #d1d5db; }
+.submit-form{
+  background:var(--ivory);border:2px solid var(--ink);border-radius:14px;
+  padding:13px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px;
+  animation:fadeUp .2s ease;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rank-list{display:flex;flex-direction:column;gap:10px}
+.rank-card{
+  background:#fffef8;border:2px solid var(--ink);border-radius:15px;
+  padding:13px;display:flex;flex-direction:column;gap:8px;box-shadow:2px 3px var(--ink);
+}
+.rank-card.first{background:#fff7d6}
+.rank-top{display:flex;align-items:flex-start;gap:10px}
+.rank-medal{font-size:20px;font-weight:900;min-width:28px;text-align:center;line-height:1.2;flex-shrink:0}
+.rank-info{flex:1;min-width:0}
+.rank-name{font-size:15px;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cat-tag{
+  font-size:10.5px;font-weight:850;color:var(--ink);background:var(--sky);
+  border:1.5px solid var(--ink);padding:1px 7px;border-radius:999px;
+}
+.rank-menu{font-size:12.5px;font-weight:700;color:#3f4254;margin-top:2px}
+.rank-desc{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.38;font-weight:600}
+.rank-actions{
+  display:flex;justify-content:flex-end;gap:7px;
+  border-top:1.5px dashed #dfcaa8;padding-top:8px;
+}
+.like-btn{
+  border:2px solid var(--ink);background:#fff;color:var(--ink);
+  font-size:12.5px;font-weight:850;padding:5px 12px;border-radius:999px;
+  display:flex;align-items:center;gap:5px;
+}
+.like-btn.liked{background:var(--yellow)}
+.map-btn{
+  border:2px solid var(--ink);background:#dcfce7;color:#14532d;
+  font-size:12.5px;font-weight:850;padding:5px 12px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:4px;
+}
 
-    .event-pill {
-      background: var(--accent);
-      color: #1f2430;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 7px 12px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
+.cookie-wrap{display:flex;flex-direction:column;align-items:center;padding:12px 0 6px}
+.cookie-btn{
+  font-size:74px;background:none;border:none;transition:transform .1s ease;
+  user-select:none;line-height:1.1;
+}
+.cookie-btn:active{transform:scale(.9) rotate(-8deg)}
+.cookie-hint{font-size:13.5px;color:var(--muted);margin-top:8px;font-weight:800}
+.fortune-paper{
+  border-radius:15px;padding:16px;margin-top:14px;text-align:center;
+  border:2.2px solid var(--ink);animation:fadeUp .22s ease;
+}
+.paper-type{
+  font-size:11.5px;font-weight:900;display:inline-block;padding:3px 10px;
+  border-radius:999px;margin-bottom:8px;border:1.6px solid var(--ink);
+}
+.paper-msg{font-size:15px;font-weight:850;line-height:1.55}
+.paper-lucky{background:#fff7d6;color:#28283d}
+.paper-lucky .paper-type{background:var(--yellow)}
+.paper-savage{background:#ffe8e6;color:#7f1d1d}
+.paper-savage .paper-type{background:#fecaca}
+.paper-funny{background:#eaf3ff;color:#1e3a8a}
+.paper-funny .paper-type{background:var(--sky)}
 
-    .btn-home {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 13px 14px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: #fff;
-      color: var(--text);
-      font-size: 13.5px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.04);
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
+.input-group{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.small-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px;font-weight:600}
+.win-box{background:#dcfce7;color:#14532d;text-align:center}
+.code-badge{
+  display:inline-block;margin-top:8px;padding:8px 14px;background:#fffef8;
+  border:2px dashed var(--ink);border-radius:10px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:16px;font-weight:900;letter-spacing:1px;
+}
 
-    .btn-home:active { transform: scale(0.98); }
-    .btn-home:hover { border-color: var(--primary); color: var(--primary); }
+.btn-row{display:flex;gap:10px;margin-top:4px;margin-bottom:14px}
+.btn-home{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 10px;border:2.3px solid var(--ink);border-radius:14px;
+  background:#fffef8;color:var(--ink);font-size:14px;font-weight:900;
+  box-shadow:0 3px var(--ink);transition:transform .1s,box-shadow .1s,background .12s;
+}
+.btn-home:hover{background:#ffe7a0}
+.btn-home:active{box-shadow:none;transform:translateY(3px)}
+.btn-home.accent{background:var(--sky)}
 
-    .hidden { display: none !important; }
-
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .back-btn {
-      border: none;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .section-title { font-size: 18px; font-weight: 800; margin: 0 0 6px; }
-    .section-sub { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
-
-    input[type="date"],
-    input[type="text"],
-    input[type="tel"],
-    input[type="url"],
-    select {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-size: 14px;
-      outline: none;
-      background: #fff;
-      font-family: inherit;
-    }
-
-    input:focus, select:focus { border-color: var(--primary); }
-
-    .primary-btn {
-      width: 100%;
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-size: 14.5px;
-      font-weight: 700;
-      padding: 12px;
-      border-radius: 14px;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-
-    .outline-btn {
-      width: 100%;
-      border: 1.5px dashed #c7d2fe;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 14px;
-      font-weight: 700;
-      padding: 11px;
-      border-radius: 12px;
-      cursor: pointer;
-      margin-bottom: 12px;
-    }
-
-    .result-box {
-      margin-top: 14px;
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      animation: fadeUp 0.25s ease;
-    }
-
-    .score-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px dashed var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-    }
-
-    .score-badge {
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      display: inline-block;
-      margin-bottom: 4px;
-    }
-
-    .grade-great { background: #ecfdf5; color: #059669; }
-    .grade-good { background: #eef2ff; color: #4f46e5; }
-    .grade-meh { background: #fffbeb; color: #b45309; }
-    .grade-bad { background: #fef2f2; color: #dc2626; }
-
-    .score-num { font-size: 32px; font-weight: 900; letter-spacing: -1px; }
-    .fortune-summary { font-size: 14.5px; font-weight: 700; line-height: 1.5; margin-bottom: 12px; }
-
-    .detail-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-    .detail-item {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
-      line-height: 1.45;
-    }
-    .detail-item strong { display: inline-block; min-width: 72px; color: var(--text); }
-
-    .result-meta { display: flex; gap: 6px; flex-wrap: wrap; }
-    .chip {
-      font-size: 12px;
-      font-weight: 600;
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-    }
-
-    .filter-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .filter-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-
-    .submit-form {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      animation: fadeUp 0.2s ease;
-    }
-
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .rank-list { display: flex; flex-direction: column; gap: 10px; }
-
-    .rank-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .rank-card.first { border-color: #f59e0b; background: #fffbeb; }
-    .rank-top { display: flex; align-items: flex-start; gap: 10px; }
-    .rank-medal { font-size: 20px; font-weight: 800; min-width: 28px; text-align: center; line-height: 1.2; color: var(--muted); flex-shrink: 0; }
-    .rank-info { flex: 1; min-width: 0; }
-    .rank-name { font-size: 15px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .cat-tag { font-size: 10.5px; font-weight: 700; color: var(--primary); background: var(--primary-soft); padding: 2px 7px; border-radius: 999px; }
-    .rank-menu { font-size: 12.5px; font-weight: 600; color: #4b5563; margin-top: 2px; }
-    .rank-desc { font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
-
-    .rank-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 7px;
-      border-top: 1px solid rgba(229, 231, 235, 0.7);
-      padding-top: 8px;
-    }
-
-    .like-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .like-btn.liked { background: #eef2ff; border-color: var(--primary); color: var(--primary); }
-
-    .map-btn {
-      border: 1px solid var(--naver);
-      background: #ecfdf5;
-      color: #027a37;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .cookie-wrap { display: flex; flex-direction: column; align-items: center; padding: 14px 0 6px; }
-    .cookie-btn {
-      font-size: 76px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.1s ease;
-      user-select: none;
-      line-height: 1.1;
-    }
-    .cookie-btn:active { transform: scale(0.9) rotate(-8deg); }
-    .cookie-hint { font-size: 13px; color: var(--muted); margin-top: 8px; font-weight: 600; }
-
-    .fortune-paper {
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 14px;
-      text-align: center;
-      animation: fadeUp 0.25s ease;
-    }
-
-    .paper-type { font-size: 11px; font-weight: 800; display: inline-block; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
-    .paper-msg { font-size: 15px; font-weight: 700; line-height: 1.5; }
-    .paper-lucky { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; }
-    .paper-lucky .paper-type { background: #fde68a; color: #78350f; }
-    .paper-savage { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
-    .paper-savage .paper-type { background: #fecaca; color: #991b1b; }
-    .paper-funny { background: #eef2ff; border: 1px solid #c7d2fe; color: #3730a3; }
-    .paper-funny .paper-type { background: #c7d2fe; color: #3730a3; }
-
-    .input-group { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-    .small-note { font-size: 12px; color: var(--muted); line-height: 1.45; margin-top: 10px; }
-    .win-box { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; text-align: center; }
-
-    .code-badge {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 8px 14px;
-      background: #fff;
-      border: 1px dashed #10b981;
-      border-radius: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-
-    .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 4px; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+.footer{text-align:center;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:6px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:400px){.brand{font-size:13.5px}.home{font-size:12.5px;padding:6px 10px}}
+</style>
 </head>
 <body>
-  <div class="app">
-    <div class="header">
-      <div class="badge">솔데스크 쉬는 시간 5초 컷</div>
-      <div style="text-align: center; margin-bottom: 14px;">
-        <img src="favicon.png" alt="JOB판기" style="width: 180px; height: auto; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.12));">
-      </div>
-      <h1>머리 식히기 JOB판기</h1>
-      <p>오늘의 운세부터 취업부가 쏘는 커피까지, 한 번에!</p>
+<section class="sub">
+  <nav>
+    <a href="index.html" class="home">← JOB판기</a>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 40 36" stroke="#28283d" stroke-width="2.6" stroke-linejoin="round">
+        <rect x="13" y="3" width="14" height="10" rx="3" fill="none"/>
+        <rect x="2" y="9" width="36" height="24" rx="5" fill="#ff5b4c"/>
+        <path d="M2 16q18 10 36 0" fill="none"/>
+        <rect x="16.5" y="18" width="7" height="7" rx="1.5" fill="#ffde54"/>
+      </svg>솔데스크 취업지원부
     </div>
+  </nav>
 
-    <!-- 메인 메뉴 -->
-    <div id="view-home" class="card">
-      <div class="menu-grid">
-        <button class="menu-btn" onclick="openView('zodiac')">
-          <div class="menu-icon">🔮</div>
-          <div>
-            <div class="menu-title">오늘의 생년월일 운세</div>
-            <div class="menu-desc">오늘 나 잘 풀릴까? 생일로 훔쳐보는 오늘 하루</div>
-          </div>
-        </button>
-
-        <button class="menu-btn" onclick="openView('lunch')">
-          <div class="menu-icon">🍜</div>
-          <div>
-            <div class="menu-title">종각역 찐맛집 랭킹보드</div>
-            <div class="menu-desc">오늘 점심 뭐 먹지? 버그 없는 찐맛집 모음</div>
-          </div>
-        </button>
-
-        <button class="menu-btn" onclick="openView('cookie')">
-          <div class="menu-icon">🥠</div>
-          <div>
-            <div class="menu-title">바삭! 오늘의 포춘쿠키</div>
-            <div class="menu-desc">톡 깨면 나오는 오늘의 한 줄, 꽤 잘 맞음</div>
-          </div>
-        </button>
-      </div>
-    </div>
-
-    <!-- 1. 생년월일 운세 -->
-    <div id="view-zodiac" class="card hidden">
-      <div class="top-bar">
-        <button class="back-btn" onclick="openView('home')">← 메뉴로</button>
-        <span style="font-size:12px;color:#6b7280;" id="today-label"></span>
-      </div>
-      <h2 class="section-title">🔮 오늘의 생년월일 운세</h2>
-      <p class="section-sub">생년월일을 넣으면 오늘의 운세 점수와 주의할 점을 알려드립니다.</p>
-
-      <input type="date" id="birth-input" value="1999-05-15" max="2015-12-31" min="1950-01-01" />
-      <button class="primary-btn" onclick="calcBirthFortune()" style="margin-top:10px;">내 오늘 운세 분석하기</button>
-
-      <div id="birth-result" class="result-box hidden"></div>
-    </div>
-
-    <!-- 2. 수강생 찐맛집 랭킹보드 (9개 독립 대분류 + 네이버링크) -->
-    <div id="view-lunch" class="card hidden">
-      <div class="top-bar">
-        <button class="back-btn" onclick="openView('home')">← 메뉴로</button>
-        <span style="font-size:12px;color:#6b7280;">종각역 인근</span>
-      </div>
-      <h2 class="section-title">🍜 수강생 찐맛집 랭킹</h2>
-      <p class="section-sub">직접 가본 맛집을 제보하거나 👍 추천을 눌러주세요!</p>
-
-      <button class="outline-btn" id="toggle-form-btn" onclick="toggleSubmitForm()">➕ 나만 아는 종각역 맛집 제보하기</button>
-
-      <div id="lunch-form" class="submit-form hidden">
-        <input type="text" id="in-name" placeholder="식당 이름 (예: 화목순대국)" maxlength="20" />
-        <div class="form-row">
-          <input type="text" id="in-menu" placeholder="대표 메뉴 (예: 순대국)" maxlength="18" />
-          <select id="in-cat">
-            <option value="한식">한식</option>
-            <option value="국물/해장">국물/해장</option>
-            <option value="면/분식">면/분식</option>
-            <option value="중식">중식</option>
-            <option value="일식">일식</option>
-            <option value="양식">양식</option>
-            <option value="고기">고기</option>
-            <option value="가성비/혼밥">가성비/혼밥</option>
-            <option value="카페/디저트">카페/디저트</option>
-          </select>
-        </div>
-        <input type="text" id="in-desc" placeholder="한줄평 (예: 국물 진하고 회전율 빠름)" maxlength="30" />
-        <input type="url" id="in-link" placeholder="네이버지도 링크 (선택, 예: https://naver.me/...)" />
-        <button class="primary-btn" onclick="addRestaurant()" style="margin-top:2px;">랭킹보드에 등록하기</button>
-      </div>
-
-      <div class="filter-row" id="lunch-filters">
-        <button class="filter-btn active" onclick="setLunchFilter('all', this)">전체</button>
-        <button class="filter-btn" onclick="setLunchFilter('한식', this)">한식</button>
-        <button class="filter-btn" onclick="setLunchFilter('국물/해장', this)">국물/해장</button>
-        <button class="filter-btn" onclick="setLunchFilter('면/분식', this)">면/분식</button>
-        <button class="filter-btn" onclick="setLunchFilter('중식', this)">중식</button>
-        <button class="filter-btn" onclick="setLunchFilter('일식', this)">일식</button>
-        <button class="filter-btn" onclick="setLunchFilter('양식', this)">양식</button>
-        <button class="filter-btn" onclick="setLunchFilter('고기', this)">고기</button>
-        <button class="filter-btn" onclick="setLunchFilter('가성비/혼밥', this)">가성비/혼밥</button>
-        <button class="filter-btn" onclick="setLunchFilter('카페/디저트', this)">카페/디저트</button>
-      </div>
-
-      <div id="lunch-rank-list" class="rank-list"></div>
-    </div>
-
-    <!-- 3. 포춘쿠키 -->
-    <div id="view-cookie" class="card hidden">
-      <div class="top-bar">
-        <button class="back-btn" onclick="openView('home')">← 메뉴로</button>
-        <span style="font-size:12px;color:#6b7280;" id="cookie-count">0 / 3 탭</span>
-      </div>
-      <h2 class="section-title">🥠 바삭! 오늘의 포춘쿠키</h2>
-      <p class="section-sub">좋은 말만 나오지 않습니다. 쿠키를 3번 눌러보세요.</p>
-
-      <div class="cookie-wrap">
-        <button class="cookie-btn" id="cookie-btn" onclick="tapCookie()">🥠</button>
-        <div class="cookie-hint" id="cookie-hint">3번 더 눌러주세요!</div>
-      </div>
-
-      <div id="cookie-result" class="fortune-paper hidden"></div>
-      <button id="cookie-reset-btn" class="back-btn hidden" style="margin:12px auto 0;display:block;" onclick="resetCookie()">다른 쿠키 하나 더 까기</button>
-    </div>
-
-    <!-- 공통 이벤트 배너 -->
-    <button class="event-banner" onclick="openView('event')">
-      <div>
-        <strong>☕ 이달의 커피 뽑기 도전!</strong>
-        <span>월 30명 한정 · 하루 1번 공짜 커피 뽑기 도전!</span>
-      </div>
-      <div class="event-pill">응모하기</div>
-    </button>
-
-    <!-- 4. 이벤트 응모 -->
-    <div id="view-event" class="card hidden">
-      <div class="top-bar">
-        <button class="back-btn" onclick="openView('home')">← 메뉴로</button>
-        <span style="font-size:12px;color:#6b7280;">월 30명 한정</span>
-      </div>
-      <h2 class="section-title">☕ 이달의 커피 뽑기</h2>
-      <p class="section-sub">이름과 휴대폰 뒷자리 4자리로 하루 1번 도전할 수 있습니다.</p>
-
-      <div class="input-group">
-        <input type="text" id="ev-name" placeholder="이름 (예: 홍길동)" maxlength="10" />
-        <input type="tel" id="ev-phone" placeholder="휴대폰 뒷자리 4자리 (예: 1234)" maxlength="4" />
-        <button class="primary-btn" style="margin-top:4px;" onclick="submitDemoEvent()">오늘의 커피 당첨 확인하기</button>
-      </div>
-
-      <div id="event-result" class="result-box hidden"></div>
-      <div class="small-note">
-        ※ 중복 당첨 방지 및 월 30명 선착순 마감 기준이 실시간 적용됩니다.
-      </div>
-    </div>
-
-    <!-- 통합 메인 복귀 버튼 -->
-    <a href="./" class="btn-home">🏠 메인 JOB판기 (전체 메뉴)</a>
-
-    <div class="footer">솔데스크 취업지원부 · 쉬는 시간 5초 컷! 취업 JOB판기</div>
+  <div class="header">
+    <span class="stamp">A1 · 쉬는 시간 5초 컷</span>
+    <svg class="product" viewBox="0 0 140 115" aria-hidden="true" fill="none" stroke="#28283d" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="71" cy="105" rx="42" ry="6" fill="#608cb1" opacity=".39" stroke="none"/>
+      <g transform="rotate(-8 70 65)">
+        <path d="M35 31L43 95Q44 104 54 104H84Q94 104 95 95L103 31Z" fill="#fff9e7"/>
+        <path d="M36 33l2 16h62l2-16" stroke="none" fill="#f3c598"/>
+        <path d="M36 50H102L98 88H40Z" fill="#ffac63"/>
+        <path d="M44 55l3 26" stroke="#ffdf95" stroke-width="5"/>
+        <path d="M34 29L38 17Q39 13 45 13H93Q99 13 100 17L105 29Z" fill="#955642"/>
+        <path d="M45 20h26" stroke="#e29b6e" stroke-width="4"/>
+        <rect x="29" y="25" width="81" height="13" rx="5" fill="#724538"/>
+        <path d="M36 30h21" stroke="#bd8266" stroke-width="3"/>
+        <path d="M56 63v6m25-6v6" stroke-width="5"/>
+        <path d="M63 72q5 8 11 0" stroke-width="3.2"/>
+        <path d="M51 74h5m25 0h5" stroke="#ff705d" stroke-width="5"/>
+      </g>
+      <path d="M108 66C98 50 104 44 113 50C121 37 137 49 108 66Z" fill="#ff655f" stroke-width="3"/>
+      <path d="M18 54v15m-7-7h14" stroke-width="3.6"/>
+      <g transform="rotate(30 110 96)" stroke-width="3"><ellipse cx="110" cy="96" rx="8" ry="12" fill="#b66e46"/><path d="M111 85c-7 9 5 12-2 22"/></g>
+    </svg>
+    <h1>머리 식히기 JOB판기</h1>
+    <p>오늘의 운세부터 취업부가 쏘는 커피까지, 한 번에!</p>
   </div>
 
-  <script>
-    // ===== Google Apps Script 배포 URL 입력 =====
+  <!-- 메인 메뉴 -->
+  <div id="view-home" class="card">
+    <div class="menu-grid">
+      <button class="menu-btn" onclick="openView('zodiac')">
+        <div class="menu-icon">🔮</div>
+        <div>
+          <div class="menu-title">오늘의 생년월일 운세</div>
+          <div class="menu-desc">오늘 나 잘 풀릴까? 생일로 훔쳐보는 오늘 하루</div>
+        </div>
+      </button>
+
+      <button class="menu-btn" onclick="openView('lunch')">
+        <div class="menu-icon">🍜</div>
+        <div>
+          <div class="menu-title">종각역 찐맛집 랭킹보드</div>
+          <div class="menu-desc">오늘 점심 뭐 먹지? 버그 없는 찐맛집 모음</div>
+        </div>
+      </button>
+
+      <button class="menu-btn" onclick="openView('cookie')">
+        <div class="menu-icon">🥠</div>
+        <div>
+          <div class="menu-title">바삭! 오늘의 포춘쿠키</div>
+          <div class="menu-desc">톡 깨면 나오는 오늘의 한 줄, 꽤 잘 맞음</div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- 1. 생년월일 운세 -->
+  <div id="view-zodiac" class="card hidden">
+    <div class="top-bar">
+      <button class="back-btn" onclick="openView('home')">← 메뉴로</button>
+      <span style="font-size:12px;color:var(--muted);font-weight:700;" id="today-label"></span>
+    </div>
+    <h2 class="section-title">🔮 오늘의 생년월일 운세</h2>
+    <p class="section-sub">생년월일을 넣으면 오늘의 운세 점수와 주의할 점을 알려드립니다.</p>
+
+    <input type="date" id="birth-input" value="1999-05-15" max="2015-12-31" min="1950-01-01" />
+    <button class="primary-btn" onclick="calcBirthFortune()">내 오늘 운세 분석하기</button>
+
+    <div id="birth-result" class="result-box hidden"></div>
+  </div>
+
+  <!-- 2. 수강생 찐맛집 랭킹보드 -->
+  <div id="view-lunch" class="card hidden">
+    <div class="top-bar">
+      <button class="back-btn" onclick="openView('home')">← 메뉴로</button>
+      <span style="font-size:12px;color:var(--muted);font-weight:700;">종각역 인근</span>
+    </div>
+    <h2 class="section-title">🍜 수강생 찐맛집 랭킹</h2>
+    <p class="section-sub">직접 가본 맛집을 제보하거나 👍 추천을 눌러주세요!</p>
+
+    <button class="outline-btn" id="toggle-form-btn" onclick="toggleSubmitForm()">➕ 나만 아는 종각역 맛집 제보하기</button>
+
+    <div id="lunch-form" class="submit-form hidden">
+      <input type="text" id="in-name" placeholder="식당 이름 (예: 화목순대국)" maxlength="20" />
+      <div class="form-row">
+        <input type="text" id="in-menu" placeholder="대표 메뉴 (예: 순대국)" maxlength="18" />
+        <select id="in-cat">
+          <option value="한식">한식</option>
+          <option value="국물/해장">국물/해장</option>
+          <option value="면/분식">면/분식</option>
+          <option value="중식">중식</option>
+          <option value="일식">일식</option>
+          <option value="양식">양식</option>
+          <option value="고기">고기</option>
+          <option value="가성비/혼밥">가성비/혼밥</option>
+          <option value="카페/디저트">카페/디저트</option>
+        </select>
+      </div>
+      <input type="text" id="in-desc" placeholder="한줄평 (예: 국물 진하고 회전율 빠름)" maxlength="30" />
+      <input type="url" id="in-link" placeholder="네이버지도 링크 (선택, 예: https://naver.me/...)" />
+      <button class="primary-btn" onclick="addRestaurant()" style="margin-top:2px;">랭킹보드에 등록하기</button>
+    </div>
+
+    <div class="filter-row" id="lunch-filters">
+      <button class="filter-btn active" onclick="setLunchFilter('all', this)">전체</button>
+      <button class="filter-btn" onclick="setLunchFilter('한식', this)">한식</button>
+      <button class="filter-btn" onclick="setLunchFilter('국물/해장', this)">국물/해장</button>
+      <button class="filter-btn" onclick="setLunchFilter('면/분식', this)">면/분식</button>
+      <button class="filter-btn" onclick="setLunchFilter('중식', this)">중식</button>
+      <button class="filter-btn" onclick="setLunchFilter('일식', this)">일식</button>
+      <button class="filter-btn" onclick="setLunchFilter('양식', this)">양식</button>
+      <button class="filter-btn" onclick="setLunchFilter('고기', this)">고기</button>
+      <button class="filter-btn" onclick="setLunchFilter('가성비/혼밥', this)">가성비/혼밥</button>
+      <button class="filter-btn" onclick="setLunchFilter('카페/디저트', this)">카페/디저트</button>
+    </div>
+
+    <div id="lunch-rank-list" class="rank-list"></div>
+  </div>
+
+  <!-- 3. 포춘쿠키 -->
+  <div id="view-cookie" class="card hidden">
+    <div class="top-bar">
+      <button class="back-btn" onclick="openView('home')">← 메뉴로</button>
+      <span style="font-size:12px;color:var(--muted);font-weight:700;" id="cookie-count">0 / 3 탭</span>
+    </div>
+    <h2 class="section-title">🥠 바삭! 오늘의 포춘쿠키</h2>
+    <p class="section-sub">좋은 말만 나오지 않습니다. 쿠키를 3번 눌러보세요.</p>
+
+    <div class="cookie-wrap">
+      <button class="cookie-btn" id="cookie-btn" onclick="tapCookie()">🥠</button>
+      <div class="cookie-hint" id="cookie-hint">3번 더 눌러주세요!</div>
+    </div>
+
+    <div id="cookie-result" class="fortune-paper hidden"></div>
+    <button id="cookie-reset-btn" class="back-btn hidden" style="margin:12px auto 0;display:block;" onclick="resetCookie()">다른 쿠키 하나 더 까기</button>
+  </div>
+
+  <!-- 공통 이벤트 배너 -->
+  <button class="event-banner" onclick="openView('event')">
+    <div>
+      <strong>☕ 이달의 커피 뽑기 도전!</strong>
+      <span>월 30명 한정 · 하루 1번 공짜 커피 뽑기 도전!</span>
+    </div>
+    <div class="event-pill">응모하기</div>
+  </button>
+
+  <!-- 4. 이벤트 응모 -->
+  <div id="view-event" class="card hidden">
+    <div class="top-bar">
+      <button class="back-btn" onclick="openView('home')">← 메뉴로</button>
+      <span style="font-size:12px;color:var(--muted);font-weight:700;">월 30명 한정</span>
+    </div>
+    <h2 class="section-title">☕ 이달의 커피 뽑기</h2>
+    <p class="section-sub">이름과 휴대폰 뒷자리 4자리로 하루 1번 도전할 수 있습니다.</p>
+
+    <div class="input-group">
+      <input type="text" id="ev-name" placeholder="이름 (예: 홍길동)" maxlength="10" />
+      <input type="tel" id="ev-phone" placeholder="휴대폰 뒷자리 4자리 (예: 1234)" maxlength="4" />
+      <button class="primary-btn" onclick="submitDemoEvent()">오늘의 커피 당첨 확인하기</button>
+    </div>
+
+    <div id="event-result" class="result-box hidden"></div>
+    <div class="small-note">
+      ※ 중복 당첨 방지 및 월 30명 선착순 마감 기준이 실시간 적용됩니다.
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <a href="index.html" class="btn-home">🏠 메인 JOB판기</a>
+    <a href="interview.html" class="btn-home accent">🎯 면접 400 뽑기 →</a>
+  </div>
+
+  <div class="footer">솔데스크 취업지원부 · 쉬는 시간 5초 컷! 취업 JOB판기</div>
+</section>
+
+<script>
+    // ===== Google Apps Script 배포 URL =====
     const API_URL = "https://script.google.com/macros/s/AKfycbxECdqbDvHbrfTNAHuVLTy5tpJZmgxKyPSaklsFDHaZnhZEIpY0z7l42v5LEH1r6DN_/exec";
 
     const todayStr = new Date().toISOString().slice(0, 10);
@@ -868,9 +708,9 @@
         <div class="score-header">
           <div>
             <span class="score-badge ${gradeClass}">${gradeText}</span>
-            <div style="font-size:13px;color:#6b7280;font-weight:600;">${y}년생 ${animal} · ${star}</div>
+            <div style="font-size:13px;color:var(--muted);font-weight:700;">${y}년생 ${animal} · ${star}</div>
           </div>
-          <div class="score-num">${score}<span style="font-size:15px;font-weight:700;color:#6b7280;">점</span></div>
+          <div class="score-num">${score}<span style="font-size:15px;font-weight:800;color:var(--muted);">점</span></div>
         </div>
         <div class="fortune-summary">${summary}</div>
         <div class="detail-list">
@@ -881,7 +721,7 @@
         <div class="result-meta">
           <span class="chip">🎨 ${color}</span>
           <span class="chip">✨ ${item}</span>
-          <span class="chip" style="color:#dc2626;border-color:#fecaca;">⛔ 피할 것: ${avoid}</span>
+          <span class="chip" style="color:#b91c1c;background:#ffe8e6;">⛔ 피할 것: ${avoid}</span>
         </div>
       `;
     }
@@ -915,14 +755,14 @@
     async function renderRestaurants() {
       const el = document.getElementById("lunch-rank-list");
       if (cachedRestaurants.length === 0) {
-        el.innerHTML = `<div class="result-box" style="text-align:center;color:#6b7280;margin-top:4px;">맛집 목록을 불러오는 중...</div>`;
+        el.innerHTML = `<div class="result-box" style="text-align:center;color:var(--muted);margin-top:4px;font-weight:700;">맛집 목록을 불러오는 중...</div>`;
       }
       try {
         const res = await fetch(`${API_URL}?action=getRestaurants`);
         const json = await res.json();
         if (json.ok) cachedRestaurants = json.data;
       } catch (err) {
-        el.innerHTML = `<div class="result-box" style="text-align:center;color:#dc2626;margin-top:4px;">목록을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.</div>`;
+        el.innerHTML = `<div class="result-box" style="text-align:center;color:#b91c1c;margin-top:4px;font-weight:700;">목록을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.</div>`;
         return;
       }
 
@@ -934,7 +774,7 @@
 
       const medals = ["🥇", "🥈", "🥉"];
       if (filtered.length === 0) {
-        el.innerHTML = `<div class="result-box" style="text-align:center;color:#6b7280;margin-top:4px;">아직 이 카테고리에 등록된 맛집이 없어요.<br/>첫 번째 제보자가 되어보세요!</div>`;
+        el.innerHTML = `<div class="result-box" style="text-align:center;color:var(--muted);margin-top:4px;font-weight:700;">아직 이 카테고리에 등록된 맛집이 없어요.<br/>첫 번째 제보자가 되어보세요!</div>`;
         return;
       }
 
@@ -1136,7 +976,7 @@
         res.innerHTML = `
           <div class="paper-type">${label}</div>
           <div class="paper-msg">"${msg}"</div>
-          <div style="margin-top:10px;font-size:12px;opacity:0.8;font-weight:600;">${act}</div>
+          <div style="margin-top:10px;font-size:12px;opacity:0.85;font-weight:700;">${act}</div>
         `;
         res.classList.remove("hidden");
         document.getElementById("cookie-reset-btn").classList.remove("hidden");
@@ -1184,20 +1024,20 @@
         if (json.isWin) {
           resBox.className = "result-box win-box";
           resBox.innerHTML = `
-            <div style="font-size:17px;font-weight:800;">🎉 ${json.message}</div>
+            <div style="font-size:17px;font-weight:900;">🎉 ${json.message}</div>
             <div style="font-size:13px;margin-top:4px;">아래 코드를 캡처해 취업지원부에 보여주세요.</div>
             <div class="code-badge">${json.winCode}</div>
           `;
         } else {
           resBox.innerHTML = `
-            <div style="font-size:15px;font-weight:700;text-align:center;">${json.message}</div>
-            <div style="font-size:12px;color:#6b7280;margin-top:6px;text-align:center;">이번 달 남은 커피: ${json.remaining}잔</div>
+            <div style="font-size:15px;font-weight:800;text-align:center;">${json.message}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px;text-align:center;font-weight:700;">이번 달 남은 커피: ${json.remaining}잔</div>
           `;
         }
       } catch (err) {
         resBox.innerHTML = "네트워크 오류가 발생했습니다. 잠시 후 다시 시도해주세요.";
       }
     }
-  </script>
+</script>
 </body>
 </html>
